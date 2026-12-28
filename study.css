@@ -10,3 +10,8 @@
 .mine.fast>div:nth-child(2):after{content:'◀';transform:none;left:auto;right:5%;top:calc(50% - 8px);font-size:14px}
 .mine.fast>div:first-child:after{position:absolute;content:'↑';left:12%;color:var(--red);transform:translate(-50%,33px);font-size:22px}
 @media(max-width:760px){.position{font-size:13px;margin:6px 0}.mine{padding:8px 3%}.mine b{font-size:16px}.mine span,.mine small{font-size:11px}.mine>div{grid-template-columns:21% 33% auto}.mine>div:before,.mine>div:not(:first-child):after,.mine.fast>div:first-child:after{left:15%}.mine.fast>div:nth-child(2):after,.mine.fast>div:last-child:after{left:auto}.study figcaption{font-size:12px}}
+
+.camp{border-left:3px solid var(--red);padding:12px 18px;margin:20px 0 30px;background:#eeebe3;color:#302c25;font-size:16px;line-height:1.9}
+.overview .collection{padding-bottom:6px}.overview .camp{margin-bottom:48px}
+.featureTofu{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:5%;border-bottom:1px solid var(--rule);padding-bottom:32px;margin-bottom:34px}.featureTofu img{width:100%;display:block}.featureTofu small,.featureTofu span{color:var(--red);font-size:15px}.featureTofu h2{font:500 clamp(30px,3.5vw,52px) var(--song);margin:14px 0}.featureTofu p{margin:12px 0}
+@media(max-width:760px){.featureTofu{display:block;padding-bottom:20px;margin-bottom:0}.featureTofu img{margin-bottom:16px}.featureTofu h2{margin:6px 0}.featureTofu p{font-size:15px;margin:6px 0}.camp{padding:10px 12px;font-size:15px}}
