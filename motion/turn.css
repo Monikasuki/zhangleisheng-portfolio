@@ -1,0 +1,37 @@
+/* Use a single scrolling driver on full-size desktop windows. */
+html:has(body.cinema.paged){scroll-behavior:auto;scroll-snap-type:none}
+.cinema.paged>header{transition:transform .155s cubic-bezier(.2,.77,.16,1),visibility .155s}
+.cinema.paged>header.pinned{transition-duration:85ms}
+.cinema .product.departing{position:absolute;inset:0;pointer-events:none;z-index:0}
+.departing .theatre:after{display:none}
+.product:not(.departing){z-index:1}
+.exhibit .category,.exhibit .picker,.exhibit .listLink{z-index:3}
+.exhibit .picker{isolation:isolate}
+.exhibit .picker button[aria-pressed] img,.exhibit .picker button[aria-pressed]:before{outline-color:transparent}
+.picker .cursorFrame{position:absolute;left:0;top:0;pointer-events:none;z-index:3;border:2px solid var(--blue);transition:transform .42s cubic-bezier(.17,.77,.16,1),border-color .28s}
+.picker button[aria-pressed=true]:hover img,.picker button[aria-pressed=true]:hover:before{transform:none}
+.picker button[aria-pressed=false] img,.picker button[aria-pressed=false]:before{filter:saturate(.84);transition:transform .25s var(--ease),filter .2s}
+.picker button[aria-pressed=false]:hover img,.picker button[aria-pressed=false]:hover:before{filter:saturate(1.06)}
+.picker button:nth-child(2) img{filter:brightness(1.45)}
+.theatre:after{pointer-events:none}
+.product .backdrop{isolation:isolate}
+.cinema .fighter:focus-visible{outline-offset:-3px}
+.cinema.paged .scrollCue{position:fixed;display:grid;place-items:center;bottom:0;right:1.8vw;z-index:5;width:32px;height:clamp(95px,15svh,180px);align-content:end;gap:10px;color:#5c708c;opacity:1;transition:opacity .3s}
+.cinema .scrollCue,.cinema.paged .scrollCue[hidden]{display:none}
+.cinema .scrollCue i{width:13px;height:22px;border:1.4px solid currentColor;border-radius:8px}
+.scrollCue i:before{content:'';display:block;width:2px;height:5px;margin:3px auto;background:currentColor;animation:wheel 1.9s infinite}
+.scrollCue:after{content:'';background:linear-gradient(var(--blue) 35%,#bfccdb 35%);width:1px;height:7.8svh;transition:transform .24s;transform-origin:bottom}
+.scrollCue:hover:after{transform:scaleY(.8)}
+.scrollCue:hover{color:var(--blue)}
+@media(max-width:1100px){.cinema.paged .scrollCue{display:none}}
+@media(max-width:760px){.departing .info{display:none}.exhibit .picker{position:absolute}.exhibit .product:not(.departing){position:relative}}
+.p0 .fighter .fallback{height:142%;bottom:-33%;object-position:55% top}
+.picker button:first-child:before{background:#e2efff url(guard-breeze.png) 84% 8%/255% auto no-repeat}
+@media(max-width:760px){.p0 .fighter .fallback{height:130%;bottom:-21%;object-position:43% top}}
+@media(min-width:761px) and (max-aspect-ratio:6/5){.p0 .fighter .fallback{height:116%;bottom:-20%;object-position:48% top}}
+
+:is(#thinking,#profile) .rippleDots{position:absolute;pointer-events:none;left:0;top:23%;width:min(7vw,146px);height:36%;z-index:-1;visibility:hidden}
+:is(#thinking,#profile).liveDots:before{display:none}
+:is(#thinking,#profile).liveDots .rippleDots{visibility:visible}
+@media(min-width:761px) and (max-width:1100px){:is(#thinking,#profile) .rippleDots{width:calc(7vw - 8px)}}
+@media(max-width:760px){:is(#thinking,#profile) .rippleDots{display:none}}
