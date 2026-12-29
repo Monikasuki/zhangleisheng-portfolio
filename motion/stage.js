@@ -11,7 +11,12 @@ const clamp=(x,l=0,h=1)=>Math.max(l,Math.min(h,x))
 const safe=()=>!paused&&!document.hidden&&!film.open
 // Local animation coordinates are relative to the 1920 x 1080 still.
 const lids=new Image()
-lids.src='motion/eyelids.png'
+function loadEyes(){
+ if(still.naturalWidth===1920&&!lids.src&&!mq.matches){
+  lids.fetchPriority='low';lids.src='assets/lite/eyelids.webp'
+ }
+}
+still.addEventListener('load',loadEyes);loadEyes()
 function layer(w,h){
  const node=document.createElement('canvas')
  node.width=w;node.height=h
@@ -174,7 +179,7 @@ function layout(){
  water.width=Math.round(width*ratio);water.height=Math.round(height*ratio)
  c.setTransform(water.width/width,0,0,water.height/height,0,0)
  c.imageSmoothingQuality='high'
- if(!still.naturalWidth)return
+ if(still.naturalWidth!==1920){scene=null;return}
  const scale=Math.max(width/still.naturalWidth,height/still.naturalHeight)
  const w=still.naturalWidth*scale,h=still.naturalHeight*scale
  const [px,py]=getComputedStyle(still).objectPosition.split(' ').map(v=>parseFloat(v)/100)
@@ -222,7 +227,7 @@ landing.addEventListener('pointermove',e=>{
 const atlas=new Map()
 function sprite(key){
  if(!atlas.has(key)){
-   const im=new Image();im.src='motion/'+key+'.png'
+   const im=new Image();im.src='assets/lite/'+key+'.webp'
    atlas.set(key,im)
  }
  return atlas.get(key)
@@ -232,9 +237,24 @@ function preload(names){
 }
 const portrait=$('.fallback')
 let swingReady=false,wanted=false
-preload(['First','RestFirst']).then(()=>{swingReady=true;if(wanted&&active===0)strike()}).catch(()=>{$('.strike').textContent='观看实机 ↗';$('.strike').onclick=()=>$('.p0 .previewFilm').click();fighter.onclick=$('.strike').onclick})
+let loadingSwing=false
+const strikeButton=$('.strike'),strikeLabel=strikeButton.innerHTML
 function strike(){
- if(!swingReady){wanted=true;return}
+ if(!swingReady){
+  wanted=true
+  if(loadingSwing)return
+  loadingSwing=true
+  strikeButton.textContent='加载动作…'
+  preload(['First','RestFirst']).then(()=>{
+   swingReady=true;strikeButton.innerHTML=strikeLabel
+   if(wanted&&active===0&&inGallery)strike()
+  }).catch(()=>{
+   strikeButton.textContent='观看实机 ↗'
+   strikeButton.onclick=()=>$('.p0 .previewFilm').click()
+   fighter.onclick=strikeButton.onclick
+  })
+  return
+ }
  if(attack!==null)return
  wanted=false;attack=clock;drawn=null;run()
 }
@@ -289,7 +309,7 @@ function drawKnight(t){
     pen.strokeStyle='rgba(243,254,255,'+(j/edges.length)+')';pen.lineWidth=3;pen.stroke()
    }
  }
- pen.drawImage(sprite(id),x,y,w,h,Math.round(ax+dx-w/2),Math.round(ground-dy-h/2),w,h)
+ pen.drawImage(sprite(id),x/2,y/2,w/2,h/2,Math.round(ax+dx-w/2),Math.round(ground-dy-h/2),w,h)
  pen.restore();fighter.classList.add('ready')
 }
 function run(){

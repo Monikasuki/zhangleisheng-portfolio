@@ -7,6 +7,11 @@ let frames=[],index=0,opener;
 function renderFrame(){
   const img=frames[index].querySelector('img');
   large.src=img.currentSrc||img.src;
+  if(img.dataset.full){
+    const full=new Image()
+    full.onload=()=>{if(frames[index]?.querySelector('img')===img)large.src=full.src}
+    full.src=img.dataset.full
+  }
   large.alt=img.alt;
   caption.textContent=img.alt;
   prev.disabled=next.disabled=frames.length<2;
