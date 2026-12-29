@@ -14,7 +14,7 @@ function cancel(){
 }
 function measure(){
  cancel()
- enabled=innerWidth>760&&innerHeight>=672&&!body.classList.contains('frozen')&&chapters.every(el=>el.offsetHeight<=innerHeight+2)
+ enabled=matchMedia("(hover:hover) and (pointer:fine)").matches&&innerWidth>760&&innerHeight>=672&&!body.classList.contains('frozen')&&chapters.every(el=>el.offsetHeight<=innerHeight+2)
  body.classList.toggle('paged',enabled)
  stops=chapters.map(el=>Math.round(el.getBoundingClientRect().top+scrollY))
  const limit=root.scrollHeight-innerHeight
@@ -39,7 +39,7 @@ function go(i){
  target=i;refresh()
  if(i>0)bar.classList.add('pinned')
  const start=performance.now()
- const duration=Math.abs(d)<innerHeight*.45?340:Math.abs(d)>innerHeight*1.3?625:515
+ const duration=Math.abs(d)<innerHeight*.45?290:Math.abs(d)>innerHeight*1.3?650:540
  // Normalized displacements from the user's screen recording, sampled at ~33 ms.
  const travel=[0,.03,.11,.25,.39,.54,.65,.75,.81,.87,.91,.943,.968,.986,.996,1]
  function step(now){

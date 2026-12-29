@@ -10,7 +10,7 @@ function appear(nodes){
  pending=[]
  if(calm())return
  nodes.forEach((el,i)=>{
-  if(el)pending.push(el.animate([{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],{duration:480,delay:i*65,easing:ease,fill:'backwards'}))
+  if(el)pending.push(el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:390,delay:i*38,easing:ease,fill:'backwards'}))
  })
 }
 function pick(i){
@@ -28,9 +28,9 @@ topics.forEach((el,i)=>{
 function update(){
  const passed=scrollY>5
  bar.classList.toggle('pinned',passed)
- if(!passed&&bar.querySelector('nav.open'))menuOpen(false)
+ 
  let i=0
- screens.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.68)i=k})
+ screens.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.48)i=k})
  if(i===index)return
  index=i
  anchors.forEach((a,j)=>j===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
