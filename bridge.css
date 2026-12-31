@@ -1,0 +1,128 @@
+/* The lake and the guide share the original 1672 x 941 artboard. */
+body.cinema{--paperSky:#f9fafe;--lakeInk:#14233e;--lakeBlue:#315fa9;--songLake:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+body.cinema>header{background:rgba(249,250,254,.95);border-color:#d8e1ef;backdrop-filter:blur(10px)}
+body.cinema>header #siteNav a,body.cinema>header .resume{font-size:clamp(15px,1.17vw,23px);color:var(--lakeInk);font-weight:500}
+body.cinema>header #siteNav a:hover,body.cinema>header #siteNav a[aria-current]{color:#2358a6}
+@media(min-width:1001px){body.cinema>header #siteNav{gap:3.4vw}body.cinema>header{gap:2.8vw}body.cinema>header .resume{padding-left:2.5vw}}
+body.cinema .arrival.lake{display:block;background:var(--paperSky);isolation:isolate;position:relative;margin:0;overflow:hidden;color:var(--lakeInk);padding:0;height:auto;min-height:0;line-height:1.5;font-family:"PingFang SC","Microsoft YaHei",sans-serif;--unit:min(1vw,1.88svh);--type:clamp(16px,calc(1.21 * var(--unit)),25px)}
+.lake .lakeArt{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;background:url(assets/bridgeDistance.png) center / 100% 100%;z-index:-1}
+.lake .lakeArt canvas{width:100%;height:100%;display:block;mask-image:linear-gradient(black 78%,transparent 99%)}
+.lake .lakeArt.ready{background:none}
+.lake .firstView{position:relative;margin:auto;max-width:2300px;padding:0 4.4%;display:flex;flex-direction:column;justify-content:center;min-height:100svh}
+.lake .introGrid{position:static;display:flex;align-items:flex-end;justify-content:space-between;gap:0;padding:calc(var(--bar) + 4svh) 0 0}
+.lake .degree{font:400 var(--type)/1.55 "Microsoft YaHei",sans-serif;color:#23324e;letter-spacing:.015em}
+body.cinema .lake .authorCopy h1{font:600 clamp(60px,calc(5.08 * var(--unit)),108px)/1.18 var(--songLake);letter-spacing:.01em;margin:calc(1.98 * var(--unit)) 0 calc(1.7 * var(--unit));color:#13223c}
+.lake .authorCopy h1 span{font:600 .69em/1.24 var(--songLake);letter-spacing:.01em;color:var(--lakeBlue);margin-top:.16em}
+.lake .authorCopy p{margin:0;max-width:none;font-size:var(--type);line-height:1.83;letter-spacing:.006em;color:#20304b}
+.lake .entryLinks{margin-top:calc(1.93 * var(--unit));gap:calc(2.12 * var(--unit));font:600 var(--type)/1.4 var(--songLake)}
+.lake .entryLinks a:first-child{min-height:2.9em;padding:0 1.1em;background:linear-gradient(110deg,#2a599f,#3569b3);color:white;box-shadow:inset 0 0 0 1px #1f539b30}
+.lake .entryLinks a:first-child:hover{background:#184c92}
+.lake .entryLinks a,.lake .quickMap a,.lake .lakeProject{transition:color .25s,transform .25s}
+.lake .entryLinks a:hover,.lake .quickMap a:hover{transform:translateY(-2px)}
+.lake .lakeProject{display:flex;align-items:baseline;justify-content:space-between;width:20vw;min-width:240px;font-size:var(--type);margin:0 1% -2.2%;border-bottom:1px solid #849abe;padding:0 0 .45em;color:var(--lakeBlue)}
+.lake .lakeProject b{font:700 1.12em var(--songLake);color:var(--lakeInk)}
+.lake .lakeProject:hover{border-color:currentColor;color:#123c80}
+body.cinema .lake .quickMap{margin-top:clamp(42px,4vw,8svh)}
+body.cinema .lake .quickMap h2{font:400 var(--type)/1.6 "Microsoft YaHei",sans-serif;color:#2c3e5b;letter-spacing:.02em;margin:0;padding-bottom:.42em}
+body.cinema .lake .quickMap>div{border-top:1.5px solid #2a4163;gap:4.75vw}
+body.cinema .lake .quickMap a{border:none;padding:1.48vw 0 2svh}
+body.cinema .lake .quickMap a b{font:650 clamp(24px,calc(2.02 * var(--unit)),42px)/1.36 var(--songLake);margin-bottom:.26em}
+body.cinema .lake .quickMap a b:after{font:400 .79em Arial;color:var(--lakeBlue);transition:transform .25s}
+body.cinema .lake .quickMap a:hover b:after{transform:translate(3px,-3px)}
+body.cinema .lake .quickMap a span{font-size:clamp(14px,calc(var(--type) * .96),22px);color:#394b67}
+.lake .waveSwitch{position:absolute;right:1%;bottom:1.4%;width:42px;height:42px;color:#496898;display:grid;place-items:center;opacity:.65}
+.lake .waveSwitch:hover,.lake .waveSwitch:focus-visible{opacity:1}
+.waveSwitch:before{content:"";width:6px;height:12px;border-inline:2px solid;box-sizing:content-box}
+.waveSwitch[aria-pressed=true]:before{width:0;height:0;border:6px solid transparent;border-left:9px solid;margin-left:6px}
+@media(min-width:1001px) and (max-aspect-ratio:3/2){
+.lake .firstView{min-height:min(100svh,75vw)}
+.lake .lakeArt{top:7%;height:93%}
+}
+@media(min-width:1001px) and (min-aspect-ratio:21/10){
+.lake .lakeArt{width:84%;left:16%;mask-image:linear-gradient(90deg,transparent,black 20%)}
+}
+@media(max-width:1150px) and (min-width:1001px){
+.lake .authorCopy p{font-size:15px}
+body.cinema .lake .quickMap>div{gap:3vw}
+}
+@media(max-width:1000px){
+html:has(body.cinema){scroll-snap-type:none}
+.lake .firstView{padding:calc(var(--bar) + 30px) 6% 30px;min-height:0;display:block}
+.lake .introGrid{display:block;padding:0}
+.lake .degree{font-size:14px}
+body.cinema .lake .authorCopy h1{font-size:clamp(42px,9.3vw,64px);margin:14px 0}
+.lake .authorCopy p{font-size:clamp(14px,3.65vw,18px);max-width:31em;line-height:1.8}
+.lake .authorCopy p .wideBreak{display:none}
+.lake .entryLinks{font-size:clamp(14px,3.55vw,18px);gap:5vw;margin-top:17px}
+.lake .entryLinks a:first-child{min-height:44px;padding:0 .85em}
+.lake .vistaWrap{position:relative;margin:0 -6.82%;height:min(66vw,470px);isolation:isolate}
+.lake .lakeArt{width:164%;left:-61%;height:auto;aspect-ratio:1672/941;top:-14%;mask-image:linear-gradient(transparent 5%,black 25%,black 70%,transparent 84%)}
+.lake .lakeProject{position:absolute;bottom:0;right:6%;min-width:0;width:auto;gap:26px;font-size:15px;margin:0;min-height:42px;align-items:center;padding:0}
+.lake .waveSwitch{left:2%;bottom:0}
+body.cinema .lake .quickMap{margin-top:21px}
+body.cinema .lake .quickMap>div{gap:0}
+body.cinema .lake .quickMap h2{font-size:14px}
+body.cinema .lake .quickMap a{padding:13px 0}
+body.cinema .lake .quickMap a b{font-size:21px;margin-bottom:3px}
+body.cinema .lake .quickMap a+a{border-top:1px solid #c5d3e8}
+}
+@media(min-width:761px) and (max-width:1000px){
+.lake .firstView{padding-top:calc(var(--bar) + 38px)}
+.lake .vistaWrap{height:45vw;margin-top:-8vw;z-index:-1;isolation:auto}
+.lake .lakeArt{width:117%;left:-17%;top:-6%;z-index:-1}
+.lake .vistaWrap{z-index:auto}
+.lake .authorCopy{position:relative;z-index:1;pointer-events:none}
+.lake .entryLinks a{pointer-events:auto}
+body.cinema .lake .quickMap>div{gap:3vw}
+body.cinema .lake .quickMap a+a{border:none}
+}
+@media(max-width:760px){body.cinema>header .resume{font-size:13px}body.cinema .lake .quickMap>div{grid-template-columns:1fr}}
+@media(max-width:360px){.lake .entryLinks{gap:12px;font-size:13px}.lake .degree{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.lake a{transition:none!important}}
+@media(min-width:1001px){.lake .vistaWrap{display:contents}}
+.lake .firstView{width:100%}
+.lake .entryLinks a:not(:first-child):hover{color:#2358a6}
+@media(min-width:1001px){
+ .lake .lakeArt{mask-image:linear-gradient(90deg,transparent 3%,#0004 27%,black 42%)}
+ .lake .firstView{padding-bottom:1.2svh}
+ .lake .quickMap a span{text-wrap:balance}
+}
+@media(max-width:760px){
+ .lake .authorCopy{position:relative;z-index:1}
+ .lake .authorCopy p{text-wrap:balance}
+ .lake .authorCopy p .wideBreak{display:block}
+ .lake .authorCopy p{font-size:clamp(13px,3.58vw,17px)}
+ .lake .lakeArt{top:-12%;width:161%;left:-59%}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .lake .quickMap a span{text-wrap:balance;display:block}
+}
+@media(min-width:601px) and (max-width:1000px) and (orientation:landscape){
+ .lake .firstView{padding:0 4.5% 16px}
+ .lake .introGrid{position:relative;padding:calc(var(--bar) + 17px) 0 18px}
+ .lake .authorCopy{width:47%}
+ body.cinema .lake .authorCopy h1{font-size:clamp(36px,5vw,48px);margin:9px 0}
+ .lake .authorCopy p,.lake .degree{font-size:13px;line-height:1.65}
+ .lake .authorCopy p{text-wrap:pretty}
+ .lake .entryLinks{gap:12px;margin-top:12px;font-size:13px}
+ .lake .vistaWrap{position:absolute;inset:0 -5%;margin:0;height:auto;isolation:auto;z-index:auto}
+ .lake .lakeArt{top:0;left:0;width:100%;height:120%;mask-image:linear-gradient(90deg,transparent 24%,#0001 39%,black 59%)}
+ .lake .lakeProject{right:5%;bottom:5%;font-size:14px}
+ .lake .waveSwitch{left:53%;bottom:5%}
+ body.cinema .lake .quickMap{margin-top:12px}
+ body.cinema .lake .quickMap>div{grid-template-columns:repeat(3,1fr);gap:4vw}
+ body.cinema .lake .quickMap a+a{border:0}
+ body.cinema .lake .quickMap a span{font-size:13px}
+}
+@media(min-width:761px){body.cinema #selected .p0 .fighter .fallback{height:99%;bottom:0;object-fit:contain;object-position:55% bottom}}
+
+@media(min-width:1001px){.lake .lakeArt canvas{mask-image:linear-gradient(transparent,#000 12%,#000 78%,transparent 97%)}}
+@media(min-width:1001px),(min-width:601px) and (orientation:landscape){
+ .lake .lakeArt{mask-image:linear-gradient(90deg,transparent var(--fade-start),black var(--fade-end))}
+ .lake .lakeArt canvas{mask-image:linear-gradient(#000 0,#000 calc(var(--shore) - 5vw),transparent calc(var(--shore) + 1.4vw))}
+ .lake .introGrid{min-height:clamp(345px,53svh,680px)}
+}
+@media(min-width:601px) and (max-width:1000px) and (orientation:landscape){
+ .lake .introGrid{min-height:clamp(306px,53svh,460px);display:flex;align-items:center}
+ .lake .authorCopy{position:relative;z-index:1}
+}

@@ -1,0 +1,55 @@
+/* Match the landing masthead so its baseline does not jump between documents. */
+body.edition:not(.front)>header{
+ width:auto;margin-inline:calc(-1 * var(--edge));padding-inline:4vw;box-sizing:border-box;
+ height:clamp(62px,8.35svh,88px);background:#f9fafe;
+ border-bottom:1px solid #d8e1ef;gap:2.8vw;
+}
+body.edition:not(.front)>header #siteNav{margin-left:auto;gap:3.4vw}
+body.edition:not(.front)>header .resume{padding-left:2.5vw}
+body.edition:not(.front)>header :is(#siteNav a,.resume){font-size:clamp(15px,1.17vw,23px);color:#14233e;font-weight:500}
+body.edition:not(.front)>header #siteNav a:is([aria-current],:hover){color:#2358a6}
+@media(min-width:761px) and (max-width:1000px){
+ body.edition>header #siteNav{gap:2.6vw}
+}
+@media(max-width:760px){
+ body.edition:not(.front)>header{height:60px;padding-inline:5vw;gap:14px}
+ body.edition:not(.front)>header #siteNav{left:0;gap:0 22px}
+ body.edition:not(.front)>header a.resume{font-size:13px;padding-left:0}
+}
+@media(min-width:761px){
+ body.edition>header #siteNav.navMoving a:after{display:none}
+ .navStroke{display:block;pointer-events:none;position:absolute;height:2px;background:#285faf;transform-origin:left;width:1px;left:0;bottom:0}
+ body.edition:not(.front)>header{position:relative;z-index:8}
+}
+@media(max-width:760px){.navStroke{display:none}}
+@view-transition{navigation:none}
+/* The slants, pigment and registration marks are painted once in the sprite. */
+.routeSweep{position:fixed;inset:0;overflow:hidden;contain:strict;pointer-events:none;z-index:2147483646}
+.routeSweep>i{
+ position:absolute;left:-30vw;width:160vw;will-change:transform;
+ background:var(--sheet) center var(--y) / 100% var(--sheet-h) no-repeat;
+}
+@media(prefers-reduced-motion:reduce){.routeSweep{display:none}}
+html.arriveAtTarget{scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ ::view-transition-group(*){animation-duration:0s!important}
+}
+
+/* Only one entrance animation should own main. */
+body.edition:not(.cinema) main{animation:none}
+@media(max-width:760px){
+ body.edition>header .resume{width:70px;flex:none;justify-content:flex-end;white-space:nowrap;font-size:13px!important;padding:0!important}
+ body.edition>header .navkey{width:60px;flex:none;justify-content:flex-end;white-space:nowrap;font-size:13px!important;padding:0!important}
+ body.edition>header{gap:14px!important}
+}
+
+
+/* Limit the first paint to nearby journal entries on a fresh top-level visit. */
+.routeSweep[data-landing] ~ body #journal :is(.entry,.project,.bioSection):nth-of-type(n+3){
+ content-visibility:auto;contain-intrinsic-block-size:auto 560px;
+}
+@media(min-width:761px){
+ body.cinema #selected .exhibit,body.cinema #work0 .backdrop{will-change:transform}
+ body.cinema:has(>.routeSweep) #selected :is(.previewFilm,.strike){backdrop-filter:none}
+}
