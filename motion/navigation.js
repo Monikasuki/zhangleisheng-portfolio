@@ -122,9 +122,10 @@
      const a=event.target.closest('a[href]')
      if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return
      const url=new URL(a.getAttribute('href'),location.href)
-     if(!url.pathname.endsWith('.html')||new URL('.',url).href!==new URL('.',location.href).href)return
+     if(new URL('.',url).href!==new URL('.',location.href).href)return
      if(!Element.prototype.animate)return
      const cross=url.pathname!==location.pathname||url.search!==location.search
+     if(cross&&!url.pathname.endsWith('.html'))return
      const section=!cross&&document.body.classList.contains('front')&&/^#(home|selected|thinking|profile)$/.test(url.hash)&&document.getElementById(url.hash.slice(1))
      if(!cross&&!section)return
      if(!ink.naturalWidth)return
